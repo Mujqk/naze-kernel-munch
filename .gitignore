@@ -162,3 +162,20 @@ NoMount/
 # ki test outputs
 ki_logs_*/
 sod_test_*.log
+
+# Local kernel navigation databases and analysis build
+/.kernel-index/
+!/.agents/
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/kernel-map/
+!/.agents/skills/kernel-map/**
+!/.agents/skills/session-handoff/
+!/.agents/skills/kernel-build/
+!/.agents/skills/adb-diagnostics/
+
+# Local development artifacts
+/.kernel-index/
+/release/
+/All-in-module/

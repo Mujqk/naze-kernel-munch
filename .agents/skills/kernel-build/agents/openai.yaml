@@ -1,0 +1,3 @@
+interface:
+  display_name: "Kernel Build"
+  short_description: "Инкрементальная сборка ядра и проверка артефактов"

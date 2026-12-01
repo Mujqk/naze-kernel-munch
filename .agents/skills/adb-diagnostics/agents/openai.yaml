@@ -1,0 +1,3 @@
+interface:
+  display_name: "Adb Diagnostics"
+  short_description: "Выборочная диагностика ядра через ADB"

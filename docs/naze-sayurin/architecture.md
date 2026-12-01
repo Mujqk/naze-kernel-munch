@@ -42,6 +42,8 @@ POCO F4 (munch), Snapdragon 870, порт ColorOS 17. Базовые исход�
 
 Временные окна журналов и ограничения сравнения описаны в отчёте. [Воспроизведение](baseline/README.md) · [Диагностика](baseline/diagnostics.md)
 
+Версии модулей и пересечения с Thermal HAL Fix собраны в [реестре модулей KernelSU](installed-modules.md). Для проверенного в TWRP раздела `vendor_a` подготовлены [исправленный образ, резервная копия и ручной порядок установки и отката](thermal-hal-manual.md). После загрузки проверены [ответы HAL по типам и причина пустой общей выборки](thermal-hal-readout.md).
+
 ## Воспроизводимость аналитической сборки
 
 Сборочный каталог — `.kernel-index/build`. Для отсутствующих целей симлинков в checkout использованы только Kconfig в каталоге вывода: `fs/nomount/Kconfig` из NoMount (`kernel/src/Kconfig`, ревизия `dcd77d03e991`), `security/baseband-guard/Kconfig` из Baseband-guard (`Kconfig`, `a54e0dc6cf0a`). Полные ревизии и URL заданы в `.github/workflows/build-sm8250.yml`. Этого достаточно для чтения конфигурации и сборки выбранных объектов. Для сборки самих внешних модулей нужны соответствующие исходники.

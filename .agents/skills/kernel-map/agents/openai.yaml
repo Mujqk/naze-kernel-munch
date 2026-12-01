@@ -1,0 +1,3 @@
+interface:
+  display_name: "Kernel Map"
+  short_description: "Поиск символов и зависимостей ядра Naze-Sayurin"

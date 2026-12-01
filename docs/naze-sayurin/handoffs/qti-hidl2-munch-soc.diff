@@ -1,0 +1,55 @@
+Subject: [PATCH] thermal: keep the HIDL 2.0 batch when the munch BCL gauge is unavailable
+
+Reference: https://github.com/nitrogen-os-fan-edition/android_hardware_qcom-caf_thermal
+Base: acfe77484512ae1715bd6bd29251084aab310410
+Scope: source integration into a matching vendor service; not a flashable payload.
+
+The munch DT disables the BCL state-of-charge provider while thermal sysfs
+still advertises its zone. A failing read discards the entire HIDL batch.
+Continue only on this channel in an unfiltered request. Preserve the error
+for explicit requests, and continue reporting the gauge if the read succeeds.
+Do not estimate startup severity from a failed sample. Keep trip initialization.
+
+diff --git a/thermalCommon.cpp b/thermalCommon.cpp
+index 2870a7a..5b98293 100644
+--- a/thermalCommon.cpp
++++ b/thermalCommon.cpp
+@@ -448,7 +448,7 @@ int ThermalCommon::read_temperature(struct therm_sensor& sensor)
+ 	snprintf(file_name, sizeof(file_name), TEMPERATURE_FILE_FORMAT,
+ 			sensor.tzn);
+ 	ret = readLineFromFile(std::string(file_name), buf);
+-	if (ret <= 0) {
++	if (ret <= 0 || buf.empty()) {
+ 		LOG(ERROR) << "Temperature read error:"<< ret <<
+ 			" for sensor " << sensor.t.name;
+ 		return -1;
+diff --git a/thermalUtils.cpp b/thermalUtils.cpp
+index 4cd94a2..1413717 100644
+--- a/thermalUtils.cpp
++++ b/thermalUtils.cpp
+@@ -65,8 +65,8 @@ ThermalUtils::ThermalUtils(const ueventCB &inp_cb):
+ 		std::lock_guard<std::mutex> _lock(sens_cb_mutex);
+ 		for (struct therm_sensor sens: sensorList) {
+ 			thermalConfig[sens.sensor_name] = sens;
+-			cmnInst.read_temperature(sens);
+-			cmnInst.estimateSeverity(sens);
++			if (cmnInst.read_temperature(sens) >= 0)
++				cmnInst.estimateSeverity(sens);
+ 			cmnInst.initThreshold(sens);
+ 		}
+ 		monitor.start();
+@@ -156,8 +156,13 @@ int ThermalUtils::readTemperatures(bool filterType, TemperatureType type,
+ 		if (filterType && sens.t.type != type)
+ 			continue;
+ 		ret = cmnInst.read_temperature(sens);
+-		if (ret < 0)
++		if (ret < 0) {
++			// On munch the soc zone can exist without a bound BCL provider.
++			if (!filterType && sens.t.type == TemperatureType::BCL_PERCENTAGE &&
++			    sens.sensor_name == "soc")
++				continue;
+ 			return ret;
++		}
+ 		Notify(sens);
+ 		_temp.push_back(sens.t);
+ 	}

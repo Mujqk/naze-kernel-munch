@@ -1,0 +1,3 @@
+interface:
+  display_name: "Session Handoff"
+  short_description: "Передача состояния проекта в новый диалог"
