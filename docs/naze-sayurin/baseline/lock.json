@@ -1,0 +1,254 @@
+{
+  "kernel_source": "687458ff66fc7759d0b415924c49f1ed5bc0fc82",
+  "bakasu_ci": "548d1dda060ca198823d8808804d01f5209ef4a9",
+  "bakasu_patch_sha256": "5f24c0f0d5ee28dc121c873dae8e4a8996cd1ee1188b491e860eae7a8f567680",
+  "bakasu_rc3_tested": "239e1e8871b8fcd51a6e5b3002e0ba522fdd99fb",
+  "nomount": "dcd77d03e9912f397a586d7da81694d1628f170e",
+  "baseband_guard": "a54e0dc6cf0aff4dd87fec49644a02d2eb612905",
+  "anykernel3": "a51e6471a538913604a8deb9c88932fb6263e64c",
+  "compiler_release": "06092026",
+  "llvm_revision": "f42c87ba2c70219b1f4ad1f031a5b6a1ea6603fb",
+  "compiler_archive_sha256": "531083928c8e37f6b31e324dbfd0b5a8323f989b1c57ff2c1368b889b5b1bd30",
+  "kernel_release": "4.19.325-Ki-kernel-v1.7",
+  "image_config_sha256": "72fc070ce8ce0b4e7c921e51171a636eee2af0c950a7d7642b5ddca62d8b5425",
+  "installer_patch_sha256": "9438f967798063ba7b2254942745a0c1299b3c8691c33dc9dd1e6487b519b59d",
+  "ci_gpu_profiles": {
+    "stock": "cf3eee73a239df274c713bbd6a91905e80cc01c6af53291d6d977b1c64939fd9",
+    "oc": "d865e6985c759ee8da790143dc0f8aebccb2d0aa9b5645610cb247f1edbaf392"
+  },
+  "compiler_url": "https://github.com/Neutron-Toolchains/clang-build-catalogue/releases/download/06092026/neutron-clang-06092026.tar.zst",
+  "build_id": "cebb88ccb69473b91268abcca08352bbb1bcc3f5",
+  "build_timestamp": "Tue Dec 1 17:02:50 +06 2026",
+  "initramfs_timestamp": "Tue Dec 1 17:02:54 +06 2026",
+  "build_number": 1,
+  "build_user": "build-user",
+  "build_host": "build-host",
+  "original_source": "/home/naze/Android/naze-sayurin-kernel/.kernel-index/ci-inputs/ki",
+  "twrp_patch_sha256": "5435bbca9ee8cb429abce1b1737f988b425710091e35d75f8deaf4af878aae7a",
+  "tool_versions": {
+    "clang": "Neutron clang version 24.0.0git (https://github.com/llvm/llvm-project.git f42c87ba2c70219b1f4ad1f031a5b6a1ea6603fb)",
+    "ld.lld": "Neutron LLD 24.0.0 (https://github.com/llvm/llvm-project.git f42c87ba2c70219b1f4ad1f031a5b6a1ea6603fb) (compatible with GNU linkers)",
+    "llvm-ar": "LLVM version 24.0.0git",
+    "llvm-nm": "LLVM version 24.0.0git",
+    "llvm-objcopy": "LLVM version 24.0.0git",
+    "llvm-objdump": "LLVM version 24.0.0git",
+    "llvm-readelf": "LLVM version 24.0.0git",
+    "llvm-strip": "LLVM version 24.0.0git",
+    "gcc": "gcc (GCC) 16.2.1 20260810",
+    "ld": "GNU ld (GNU Binutils) 2.47",
+    "make": "GNU Make 4.4.1",
+    "bc": "bc 1.08.2",
+    "flex": "flex 2.7.6",
+    "bison": "bison (GNU Bison) 3.8.2",
+    "perl": "This is perl 5, version 44, subversion 0 (v5.44.0*) built for x86_64-linux-thread-multi",
+    "python3": "Python 3.14.10",
+    "git": "git version 2.56.1",
+    "openssl": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+    "xz": "xz (XZ Utils) 5.8.4",
+    "dtc": "Version: DTC 1.5.0-g702c1b6c",
+    "pahole": "v1.32"
+  },
+  "zlib": "1.3.1.zlib-ng",
+  "artifacts": {
+    "Image": "4eeb328a76eb5afe37976e16afed457f7f15b1dba7c64891b9543c0e7d34253a",
+    "dtb_oc": "76b16100840be1a5e20ce88176c7e89b99e486492e085990f91fb5e0b6189a96",
+    "dtb_stock": "f6df09ba590e04444ef5e9245356fe86dc4819e99ff8416a34e5d8f308cacaed",
+    "dtbo.img": "36eddf89a9c4226a6afc14b0f86655d9965ca434ea70490008307a3bc4cdd937",
+    "munch-sm8250-overlay.dtbo": "30fd6d315a25d86373a563fd484cadfb5f77ba75ccc7f3f74bd9a4230e834721",
+    "Naze-Sayurin-Ki-v1.7-ColorOS17-munch-r2.zip": "0e6a2b7fd476edee9fde801b38548b8abdcbf08715daa601734481fbcec64db0"
+  },
+  "zip_entries": {
+    "LICENSE": {
+      "date": [
+        2022,
+        6,
+        12,
+        16,
+        59,
+        2
+      ],
+      "mode": 33188,
+      "compression": 8
+    },
+    "META-INF/com/google/android/update-binary": {
+      "date": [
+        2022,
+        6,
+        12,
+        16,
+        59,
+        2
+      ],
+      "mode": 33261,
+      "compression": 8
+    },
+    "META-INF/com/google/android/updater-script": {
+      "date": [
+        2022,
+        6,
+        12,
+        16,
+        59,
+        2
+      ],
+      "mode": 33188,
+      "compression": 8
+    },
+    "README.md": {
+      "date": [
+        2022,
+        6,
+        12,
+        16,
+        59,
+        2
+      ],
+      "mode": 33188,
+      "compression": 8
+    },
+    "anykernel.sh": {
+      "date": [
+        2026,
+        12,
+        1,
+        17,
+        5,
+        8
+      ],
+      "mode": 33261,
+      "compression": 8
+    },
+    "dtb_oc": {
+      "date": [
+        2026,
+        12,
+        1,
+        17,
+        7,
+        6
+      ],
+      "mode": 33188,
+      "compression": 8
+    },
+    "dtb_stock": {
+      "date": [
+        2026,
+        12,
+        1,
+        17,
+        7,
+        6
+      ],
+      "mode": 33188,
+      "compression": 8
+    },
+    "kernels/coloros/Image.xz": {
+      "date": [
+        2026,
+        12,
+        1,
+        17,
+        7,
+        6
+      ],
+      "mode": 33188,
+      "compression": 0
+    },
+    "modules/system/lib/modules/placeholder": {
+      "date": [
+        2022,
+        6,
+        12,
+        16,
+        59,
+        2
+      ],
+      "mode": 33188,
+      "compression": 8
+    },
+    "patch/placeholder": {
+      "date": [
+        2022,
+        6,
+        12,
+        16,
+        59,
+        2
+      ],
+      "mode": 33188,
+      "compression": 8
+    },
+    "ramdisk/placeholder": {
+      "date": [
+        2022,
+        6,
+        12,
+        16,
+        59,
+        2
+      ],
+      "mode": 33188,
+      "compression": 8
+    },
+    "tools/ak3-core.sh": {
+      "date": [
+        2026,
+        12,
+        1,
+        17,
+        5,
+        10
+      ],
+      "mode": 33261,
+      "compression": 8
+    },
+    "tools/busybox": {
+      "date": [
+        2022,
+        6,
+        12,
+        16,
+        59,
+        2
+      ],
+      "mode": 33261,
+      "compression": 8
+    },
+    "tools/lptools_static": {
+      "date": [
+        2022,
+        6,
+        12,
+        16,
+        59,
+        2
+      ],
+      "mode": 33261,
+      "compression": 8
+    },
+    "tools/magiskboot": {
+      "date": [
+        2022,
+        6,
+        12,
+        16,
+        59,
+        2
+      ],
+      "mode": 33261,
+      "compression": 8
+    },
+    "tools/magiskpolicy": {
+      "date": [
+        2022,
+        6,
+        12,
+        16,
+        59,
+        2
+      ],
+      "mode": 33261,
+      "compression": 8
+    }
+  }
+}

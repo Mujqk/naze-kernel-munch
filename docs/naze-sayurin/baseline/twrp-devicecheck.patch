@@ -1,0 +1,56 @@
+--- a/META-INF/com/google/android/update-binary
++++ b/META-INF/com/google/android/update-binary
+@@ -264,26 +264,30 @@
+   fi;
+   exit 1;
+ }
+-do_devicecheck() {
+-  [ "$(file_getprop anykernel.sh do.devicecheck)" == 1 ] || return 1;
+-  local device devicename match product testname vendordevice vendorproduct;
+-  ui_print "Checking device...";
++matching_device_name() {
++  local device product vendordevice vendorproduct testname devicename;
+   device=$(getprop ro.product.device 2>/dev/null);
+   product=$(getprop ro.build.product 2>/dev/null);
+   vendordevice=$(getprop ro.product.vendor.device 2>/dev/null);
+   vendorproduct=$(getprop ro.vendor.product.device 2>/dev/null);
+-  for testname in $($BB grep '^device.name.*=' anykernel.sh | $BB cut -d= -f2-); do
+-    for devicename in $device $product $vendordevice $vendorproduct; do
+-      if [ "$devicename" == "$testname" ]; then
+-        ui_print "$testname" " ";
+-        match=1;
+-        break 2;
++  for testname in $($BB grep '^device.name.*=' "$AKHOME/anykernel.sh" | $BB cut -d= -f2-); do
++    for devicename in "$device" "$product" "$vendordevice" "$vendorproduct"; do
++      if [ "$devicename" = "$testname" ]; then
++        echo "$testname";
++        return 0;
+       fi;
+     done;
+   done;
+-  if [ ! "$match" ]; then
+-    abort " " "Unsupported device. Aborting...";
+-  fi;
++  return 1;
++}
++do_devicecheck() {
++  [ "$(file_getprop "$AKHOME/anykernel.sh" do.devicecheck)" = 1 ] || return 1;
++  local match;
++  ui_print "Checking device...";
++  match=$recovery_device;
++  [ -n "$match" ] || match=$(matching_device_name);
++  [ -n "$match" ] || abort " " "Unsupported device. Aborting...";
++  ui_print "$match" " ";
+ }
+ int2ver() {
+   if $BB [ "$1" -eq "$1" ] 2>/dev/null; then
+@@ -476,6 +480,9 @@
+ $BB grep -oE 'AK_BASE.*' META-INF/com/google/android/updater-script >&2;
+ ui_print " ";
+ 
++# Read the recovery properties before setup_env mounts the ROM over /system.
++recovery_device=;
++$BOOTMODE || recovery_device=$(matching_device_name);
+ setup_env;
+ 
+ do_devicecheck;
